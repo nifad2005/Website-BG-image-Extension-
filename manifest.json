@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Background Changer",
+  "version": "1.0",
+  "description": "Changes the background of every website to a blurred image.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["images/bg_image.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
